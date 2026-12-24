@@ -13,8 +13,7 @@ const scrapeSearchResult = (html: string): searchResultAnime[] => {
 
   animes.forEach(anime => {
     const $ = load(anime);
-    const genres = mapGenres($('.set:nth-child(3)')?.html()?.toString()
-      .replace('<b>Genres</b> : ', '') as string);
+    const genres = mapGenres($('.set:nth-child(3)').html()?.replace('<b>Genres</b> : ', ''));
 
     searchResult.push({
       title: $('h2 a').text(),
