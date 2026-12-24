@@ -56,3 +56,15 @@ test('isRetryableStatus hanya untuk error sementara', () => {
   assert.equal(isRetryableStatus(403), false);
   assert.equal(isRetryableStatus(404), false);
 });
+
+import { isValidSlug, cleanKeyword } from '../dist/src/lib/validate.js';
+
+test('isValidSlug dan cleanKeyword', () => {
+  assert.equal(isValidSlug('naruto-sub-indo'), true);
+  assert.equal(isValidSlug('../etc'), false);
+  assert.equal(isValidSlug('Naruto'), false);
+  assert.equal(isValidSlug(''), false);
+  assert.equal(cleanKeyword('  naruto   shippuden '), 'naruto shippuden');
+  assert.equal(cleanKeyword('   '), undefined);
+  assert.equal(cleanKeyword('x'.repeat(101)), undefined);
+});

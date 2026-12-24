@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import otakudesu from '../src/otakudesu.js';
-import { parsePositiveInt } from '../src/lib/validate.js';
+import { parsePositiveInt, isValidSlug, cleanKeyword } from '../src/lib/validate.js';
 import type {
   anime as animeType,
   ongoingAnime,
@@ -10,7 +10,8 @@ import type {
 } from '../src/types/types.js';
 
 const searchAnimeHandler = async (req: Request, res: Response) => {
-  const { keyword } = req.params;
+  const keyword = cleanKeyword(req.params.keyword);
+  if (!keyword) return res.status(400).json({ status: 'Error', message: 'The keyword parameter must be 1-100 characters!' });
 
   let data: searchResultAnime[];
   try{
@@ -73,6 +74,7 @@ const completeAnimeHandler = async (req: Request, res: Response) => {
 
 const singleAnimeHandler = async (req: Request, res: Response) => {
   const { slug } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
 
   let data: animeType | undefined;
   try {
@@ -88,6 +90,7 @@ const singleAnimeHandler = async (req: Request, res: Response) => {
 
 const episodesHandler = async (req: Request, res: Response) => {
   const { slug } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
 
   let data: episode_list[] | undefined;
   try {
@@ -103,6 +106,7 @@ const episodesHandler = async (req: Request, res: Response) => {
 
 const episodeByEpisodeSlugHandler = async (req: Request, res: Response) => {
   const { slug } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
 
   let data;
   try {
@@ -118,6 +122,7 @@ const episodeByEpisodeSlugHandler = async (req: Request, res: Response) => {
 
 const episodeByEpisodeNumberHandler = async (req: Request, res: Response) => {
   const { slug: animeSlug, episode } = req.params;
+  if (!isValidSlug(animeSlug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
   const episodeNumber = parsePositiveInt(episode);
   if (episodeNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The episode number parameter must be a positive integer!' });
 
@@ -135,6 +140,7 @@ const episodeByEpisodeNumberHandler = async (req: Request, res: Response) => {
 
 const batchByBatchSlugHandler = async (req: Request, res: Response) => {
   const { slug } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
 
   let data;
   try {
@@ -150,6 +156,7 @@ const batchByBatchSlugHandler = async (req: Request, res: Response) => {
 
 const batchHandler = async (req: Request, res: Response) => {
   const { slug } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
   
   let data;
   try {
@@ -180,6 +187,7 @@ const genreListsHandler = async (_: Request, res: Response) => {
 
 const animeByGenreHandler = async (req: Request, res: Response) => {
   const { slug, page } = req.params;
+  if (!isValidSlug(slug)) return res.status(400).json({ status: 'Error', message: 'Invalid slug!' });
 
   const pageNumber = page === undefined ? undefined : parsePositiveInt(page);
   if (page !== undefined && pageNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a positive integer!' });
