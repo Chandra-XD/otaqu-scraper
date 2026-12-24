@@ -2,7 +2,8 @@ import { load } from 'cheerio';
 import type { genre as genreType } from '../types/types.js';
 import { slugFromUrl, absoluteUrl } from './slug.js';
 
-const mapGenres = (html: string): genreType[] => {
+const mapGenres = (html: string | undefined): genreType[] => {
+  if (!html) return [];
   const result: genreType[] = [];
   const genres = html.split('</a>')
     .filter(item => item.trim() !== '')
