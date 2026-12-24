@@ -35,3 +35,14 @@ test('parsePositiveInt hanya terima bilangan bulat positif', () => {
   assert.equal(parsePositiveInt('1.5'), undefined);
   assert.equal(parsePositiveInt(undefined), undefined);
 });
+
+import { parseBaseUrls } from '../dist/src/config.js';
+
+test('parseBaseUrls buang URL tidak valid dan duplikat', () => {
+  assert.deepEqual(
+    parseBaseUrls('https://otakudesu.show/,bukan-url,https://otakudesu.show,ftp://x.test', ['https://cadangan.test']),
+    ['https://otakudesu.show']
+  );
+  assert.deepEqual(parseBaseUrls('', ['https://cadangan.test']), ['https://cadangan.test']);
+  assert.deepEqual(parseBaseUrls(undefined, ['https://cadangan.test']), ['https://cadangan.test']);
+});
