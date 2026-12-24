@@ -4,3 +4,14 @@ export const parsePositiveInt = (value: string | undefined): number | undefined 
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) ? parsed : undefined;
 };
+
+/** Slug aman untuk dipakai di path sumber: huruf kecil, angka, dan strip. */
+export const isValidSlug = (slug: string | undefined): slug is string =>
+  typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+
+/** Keyword search dibersihkan dan dibatasi panjangnya. */
+export const cleanKeyword = (keyword: string | undefined): string | undefined => {
+  const cleaned = keyword?.trim().replace(/\s+/g, ' ');
+  if (!cleaned || cleaned.length > 100) return undefined;
+  return cleaned;
+};
