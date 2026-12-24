@@ -1,6 +1,6 @@
 # Otakudesu Unofficial API
 
-An UNOFFICIAL rest API for [otakudesu](https://otakudesu.lol). Otakudesu is a web that provides anime with Indonesian subtitle.
+An UNOFFICIAL rest API for [otakudesu](https://otakudesu.show). Otakudesu is a web that provides anime with Indonesian subtitle.
 
 ## Quick Documentation 
 
