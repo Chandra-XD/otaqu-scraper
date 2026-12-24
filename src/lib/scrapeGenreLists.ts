@@ -1,7 +1,7 @@
 import { load } from 'cheerio';
-import type { genre as genreType } from '../types/types';
+import type { genre as genreType } from '../types/types.js';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 
-const { BASEURL } = process.env;
 const scrapeGenreLists = (html: string): genreType[] => {
   const $ = load(html);
   const result: genreType[] = [];
@@ -14,8 +14,8 @@ const scrapeGenreLists = (html: string): genreType[] => {
     const $ = load(genre);
     result.push({
       name: $('a').text(),
-      slug: $('a').attr('href')?.replace('/genres/', '').replace('/', ''),
-      otakudesu_url: `${BASEURL}${$('a').attr('href')}`
+      slug: slugFromUrl($('a').attr('href'), 'genres'),
+      otakudesu_url: absoluteUrl($('a').attr('href'))
     });
   });
 
