@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import otakudesu from '../src/otakudesu.js';
+import { parsePositiveInt } from '../src/lib/validate.js';
 import type {
   anime as animeType,
   ongoingAnime,
@@ -36,14 +37,12 @@ const homeHandler = async (_: Request, res: Response)  => {
 
 const ongoingAnimeHandler = async (req: Request, res: Response) => {
   const { page } = req.params;
-  if (page) {
-    if (!parseInt(page)) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a number!' });
-    if (parseInt(page) < 1) return res.status(400).json({ status: 'Error', message: 'The page parameter must be greater than 0!' });
-  }
+  const pageNumber = page === undefined ? undefined : parsePositiveInt(page);
+  if (page !== undefined && pageNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a positive integer!' });
   
   let result;
   try {
-    result = page ? await otakudesu.ongoingAnime(parseInt(page)) : await otakudesu.ongoingAnime();
+    result = pageNumber ? await otakudesu.ongoingAnime(pageNumber) : await otakudesu.ongoingAnime();
   } catch(e) {
     console.log(e);
     return res.status(500).json({ status: 'Error', message: 'Internal server error' });
@@ -56,14 +55,12 @@ const ongoingAnimeHandler = async (req: Request, res: Response) => {
 
 const completeAnimeHandler = async (req: Request, res: Response) => {
   const { page } = req.params;
-  if (page) {
-    if (!parseInt(page)) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a number!' });
-    if (parseInt(page) < 1) return res.status(400).json({ status: 'Error', message: 'The page parameter must be greater than 0!' });
-  }
+  const pageNumber = page === undefined ? undefined : parsePositiveInt(page);
+  if (page !== undefined && pageNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a positive integer!' });
   
   let result;
   try {
-    result = page ? await otakudesu.completeAnime(parseInt(page)) : await otakudesu.completeAnime();
+    result = pageNumber ? await otakudesu.completeAnime(pageNumber) : await otakudesu.completeAnime();
   } catch(e) {
     console.log(e);
     return res.status(500).json({ status: 'Error', message: 'Internal server error' });
@@ -121,12 +118,12 @@ const episodeByEpisodeSlugHandler = async (req: Request, res: Response) => {
 
 const episodeByEpisodeNumberHandler = async (req: Request, res: Response) => {
   const { slug: animeSlug, episode } = req.params;
-  if (!parseInt(episode)) return res.status(400).json({ status: 'Error', message: 'The episode NUMBER parameter must be a NUMBER!' });
-  if (parseInt(episode) < 1) return res.status(400).json({ status: 'Error', message: 'The episode number parameter must be greater than 0!' });
+  const episodeNumber = parsePositiveInt(episode);
+  if (episodeNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The episode number parameter must be a positive integer!' });
 
   let data;
   try {
-    data = await otakudesu.episode({ animeSlug, episodeNumber: parseInt(episode) });
+    data = await otakudesu.episode({ animeSlug, episodeNumber });
   } catch (e) {
     console.log(e);
     return res.status(500).json({ status: 'Error', message: 'Internal server error' });
@@ -183,14 +180,12 @@ const genreListsHandler = async (_: Request, res: Response) => {
 const animeByGenreHandler = async (req: Request, res: Response) => {
   const { slug, page } = req.params;
 
-  if (page) {
-    if (!parseInt(page)) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a number!' });
-    if (parseInt(page) < 1) return res.status(400).json({ status: 'Error', message: 'The page parameter must be greater than 0!' });
-  }
+  const pageNumber = page === undefined ? undefined : parsePositiveInt(page);
+  if (page !== undefined && pageNumber === undefined) return res.status(400).json({ status: 'Error', message: 'The page parameter must be a positive integer!' });
 
   let data;
   try {
-    data = await otakudesu.animeByGenre(slug, page);
+    data = await otakudesu.animeByGenre(slug, pageNumber?.toString());
   } catch(e) {
     console.log(e);
     return res.status(500).json({ status: 'Error', message: 'Internal server error' });
