@@ -2,6 +2,7 @@ import { load } from 'cheerio';
 import mapGenres from './mapGenres.js';
 import scrapeAnimeEpisodes from './scrapeAnimeEpisodes.js';
 import getBatch from './getBatch.js';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 import type { anime, episode_list } from '../types/types.js';
 
 const scrapeSingleAnime = (html: string) => {
@@ -66,8 +67,8 @@ const getRecomendations = (html: string) => {
     const $ = load(el);
     const title = $('.judul-anime').text();
     const poster = $('.isi-anime img').attr('src');
-    const otakudesu_url = $('.isi-anime a').attr('href');
-    const slug = otakudesu_url?.replace(/^https:\/\/otakudesu\.[a-zA-Z0-9-]+\/anime\//, '').replace('/', '');
+    const otakudesu_url = absoluteUrl($('.isi-anime a').attr('href'));
+    const slug = slugFromUrl(otakudesu_url, 'anime');
     result.push({
       title,
       slug,
