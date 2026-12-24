@@ -1,4 +1,5 @@
 import { load } from 'cheerio';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 
 const getBatch = (html: string) => {
   const $ = load(html);
@@ -6,8 +7,8 @@ const getBatch = (html: string) => {
   const uploaded_at = $('.venser #serieslist ~ .episodelist ul li:first-child span.zeebr:first').text();
 
   return batch?.match('episode') ? null : {
-    slug: batch?.replace(/^https:\/\/otakudesu\.[a-zA-Z0-9-]+\/batch\//, '').replace('/', ''),
-    otakudesu_url: batch,
+    slug: slugFromUrl(batch, 'batch'),
+    otakudesu_url: absoluteUrl(batch),
     uploaded_at
   };
 };
