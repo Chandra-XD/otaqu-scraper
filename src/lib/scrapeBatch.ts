@@ -8,17 +8,14 @@ const scrapeBatch = (html: string): batchType => {
     .split('</li>')
     .filter((item) => item.trim() !== '')
     .map((item) => `${item}<li>`);
-  const urls: {
-    provider: string | undefined,
-    url: string | undefined
-  }[] = [];
   const download_urls: {
     resolution: string | undefined,
     file_size: string | undefined,
-    urls: typeof urls
+    urls: { provider: string | undefined, url: string | undefined }[]
   }[] = [];
 
   urlGroups.forEach((urlGroup) => {
+    const urls: { provider: string | undefined, url: string | undefined }[] = [];
     const $ = load(urlGroup);
     const providers = $('a').toString()
       .split('</a>')
