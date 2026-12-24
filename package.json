@@ -1,9 +1,9 @@
 {
   "name": "otakudesu-api",
   "version": "0.0.1",
-  "description": "Unofficial otakudesu api",
+  "description": "Unofficial otakudesu.show api",
   "main": "./dist/index.js",
-  "repository": "https://github.com/rzkfyn/otakudesu-api",
+  "repository": "https://github.com/Tjandraaaa/otaqu-scraper",
   "author": "rzkfyn",
   "license": "MIT",
   "private": true,
@@ -11,7 +11,9 @@
   "scripts": {
     "dev": "nodemon -e .ts --exec node --loader=ts-node/esm index.ts",
     "build": "tsc --build ./tsconfig.json",
-    "start": "node ./dist/index.js"
+    "start": "node ./dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/"
   },
   "devDependencies": {
     "@types/express": "^4.17.13",
@@ -30,5 +32,8 @@
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
     "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
