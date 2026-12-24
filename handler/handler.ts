@@ -144,6 +144,7 @@ const batchByBatchSlugHandler = async (req: Request, res: Response) => {
     return res.status(500).json({ status: 'Error', message: 'Internal server error' });
   }
 
+  if (!data) return res.status(404).json({ status: 'Error', message: 'Batch not found ;_;' });
   return res.status(200).json({ status: 'Ok', data });
 };
 
