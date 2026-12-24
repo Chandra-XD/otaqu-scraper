@@ -31,6 +31,17 @@ Cek API hidup di `GET /health`.
 | `/v1/episode/:slug` | `GET` | - `slug` (required, string)  | returns single episode data by the episode's slug | [`/v1/episode/kzhnkai-episode-1-sub-indo`](https://otakudesu-unofficial-api.vercel.app/v1/episode/kzhnkai-episode-1-sub-indo) |
 | `/v1/genres` | `GET` | - | returns genre lists resource | [`/v1/genres`](https://otakudesu-unofficial-api.vercel.app/v1/genres) |
 | `/v1/genres/:slug` | `GET` | - `slug` (required, string)  | returns anime lists by the genre's slug | [`/v1/genres/sports`](https://otakudesu-unofficial-api.vercel.app/v1/genres/sports) |
+| `/v1/anime/:slug/batch` | `GET` | - `slug` (required, string) | returns batch download resource for an anime | - |
+| `/v1/batch/:slug` | `GET` | - `slug` (required, string) | returns batch resource by batch slug | - |
+| `/health` | `GET` | - | returns server status and uptime | - |
+
+## Environment
+
+| Variable | Default | Description |
+| :-- | :-- | :-- |
+| `PORT` | `3000` | Port server |
+| `BASEURL` | `https://otakudesu.show` | Domain sumber utama |
+| `FALLBACK_BASEURLS` | `https://otakudesu.site` | Mirror cadangan, dipisah koma, dicoba kalau domain utama menolak request |
 
 ## Response Example
 > response for `/v1/anime/kuzu-honkai-subtitle-indonesia/episodes/1` or `/v1/episode/kzhnkai-episode-1-sub-indo`  
@@ -140,12 +151,12 @@ Cek API hidup di `GET /health`.
 
 - Open up your terminal, then run this command to clone this repo
 ```bash
-$ git clone https://github.com/rzkfyn/otakudesu-unofficial-api.git
+$ git clone https://github.com/Tjandraaaa/otaqu-scraper.git
 ```
 
 - Then cd into the project root directory 
 ```bash
-$ cd otakudesu-unofficial-api
+$ cd otaqu-scraper
 ```
 
 - Inside the project root directory, run this command to install all the dependencies
