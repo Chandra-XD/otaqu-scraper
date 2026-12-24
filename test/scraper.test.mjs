@@ -46,3 +46,13 @@ test('parseBaseUrls buang URL tidak valid dan duplikat', () => {
   assert.deepEqual(parseBaseUrls('', ['https://cadangan.test']), ['https://cadangan.test']);
   assert.deepEqual(parseBaseUrls(undefined, ['https://cadangan.test']), ['https://cadangan.test']);
 });
+
+import { isRetryableStatus } from '../dist/src/http.js';
+
+test('isRetryableStatus hanya untuk error sementara', () => {
+  assert.equal(isRetryableStatus(undefined), true);
+  assert.equal(isRetryableStatus(429), true);
+  assert.equal(isRetryableStatus(503), true);
+  assert.equal(isRetryableStatus(403), false);
+  assert.equal(isRetryableStatus(404), false);
+});
