@@ -4,6 +4,7 @@ import api from './api.js';
 const routes = Router();
 
 routes.get('/', (_, res) => res.status(200).json({ status: 'Ok', message: 'Otakudesu unofficial API, made by rzkfyn with <3' }));
+routes.get('/health', (_, res) => res.status(200).json({ status: 'Ok', uptime: process.uptime() }));
 
 routes.use('/v1', api);
 routes.use((_, res) => res.status(404).json({ status: 'Error', message: 'There\'s nothing here ;_;' }));
