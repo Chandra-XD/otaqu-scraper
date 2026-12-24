@@ -1,7 +1,7 @@
 import { load, CheerioAPI } from 'cheerio';
 import type { episode as episodeType } from '../types/types.js';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 
-const { BASEURL } = process.env;
 const scrapeEpisode = (html: string): episodeType | undefined => {
   const $ = load(html);
   const episode = getEpisodeTitle($);
@@ -108,36 +108,20 @@ const getMkvDownloadUrls = ($: CheerioAPI) => {
   return result;
 };
 
-const getPrevEpisode = ($: CheerioAPI) => {
-  if (!$('.flir a:first').attr('href')?.startsWith(`${BASEURL}/episode/`)) return null;
-
-  return {
-    slug: $('.flir a:first').attr('href')?.replace(/^https:\/\/otakudesu\.[a-zA-Z0-9-]+\/episode\//, '')?.replace('/', ''),
-    otakudesu_url: $('.flir a:first').attr('href'),
-  };
+const navEpisode = (href: string | undefined) => {
+  const slug = slugFromUrl(href, 'episode');
+  return slug ? { slug, otakudesu_url: absoluteUrl(href) } : null;
 };
 
-const getNextEpisode = ($: CheerioAPI) => {
-  if (!$('.flir a:last').attr('href')?.startsWith(`${BASEURL}/episode/`)) return null;
+const getPrevEpisode = ($: CheerioAPI) => navEpisode($('.flir a:first').attr('href'));
 
-  return {
-    slug: $('.flir a:last').attr('href')?.replace(`${BASEURL}/episode/`, '')?.replace('/', ''),
-    otakudesu_url: $('.flir a:last').attr('href'),
-  };
-};
+const getNextEpisode = ($: CheerioAPI) => navEpisode($('.flir a:last').attr('href'));
 
 const getAnimeData = ($: CheerioAPI) => {
-  if ($('.flir a:nth-child(3)').text().trim() === '' || $('.flir a:nth-child(3)').text() === undefined) {
-    return {
-      slug: $('.flir a:first').attr('href')?.replace(`${BASEURL}/anime/`, '')?.replace('/', ''),
-      otakudesu_url: $('.flir a:first').attr('href'),
-    };
-  }
-
-  return {
-    slug: $('.flir a:nth-child(2)').attr('href')?.replace(`${BASEURL}/anime/`, '')?.replace('/', ''),
-    otakudesu_url: $('.flir a:nth-child(2)').attr('href'),
-  };
+  const href = $('.flir a').toArray()
+    .map((el) => $(el).attr('href'))
+    .find((link) => slugFromUrl(link, 'anime'));
+  return { slug: slugFromUrl(href, 'anime'), otakudesu_url: absoluteUrl(href) };
 };
 
 export default scrapeEpisode;
