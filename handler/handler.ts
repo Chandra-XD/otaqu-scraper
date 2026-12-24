@@ -112,7 +112,7 @@ const episodeByEpisodeSlugHandler = async (req: Request, res: Response) => {
     data = await otakudesu.episode({ episodeSlug:  slug });
   } catch (e) {
     console.log(e);
-    return res.status(500).json({ status: 'Ok', message: 'Internal server error' });
+    return res.status(500).json({ status: 'Error', message: 'Internal server error' });
   }
 
   if (!data) return res.status(404).json({ status: 'Error', message: 'There\'s nothing here ;_;' });
