@@ -23,3 +23,15 @@ test('pagination halaman pertama dan terakhir', () => {
   assert.equal(last.has_next_page, false);
   assert.equal(last.previous_page, 5);
 });
+
+import { parsePositiveInt } from '../dist/src/lib/validate.js';
+
+test('parsePositiveInt hanya terima bilangan bulat positif', () => {
+  assert.equal(parsePositiveInt('1'), 1);
+  assert.equal(parsePositiveInt('42'), 42);
+  assert.equal(parsePositiveInt('0'), undefined);
+  assert.equal(parsePositiveInt('-1'), undefined);
+  assert.equal(parsePositiveInt('1abc'), undefined);
+  assert.equal(parsePositiveInt('1.5'), undefined);
+  assert.equal(parsePositiveInt(undefined), undefined);
+});
