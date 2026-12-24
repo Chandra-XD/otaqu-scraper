@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import type { episode_list } from '../types/types.js';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 
 const scrapeAnimeEpisodes = (html: string): episode_list[] | undefined => {
   const result: episode_list[] = [];
@@ -13,8 +14,8 @@ const scrapeAnimeEpisodes = (html: string): episode_list[] | undefined => {
     const $ = load(episode);
     result.unshift({
       episode: $('li span:first a')?.text(),
-      slug: $('li span:first a')?.attr('href')?.replace(/^https:\/\/otakudesu\.[a-zA-Z0-9-]+\/episode\//, '').replace('/', ''),
-      otakudesu_url: $('li span:first a')?.attr('href')
+      slug: slugFromUrl($('li span:first a')?.attr('href'), 'episode'),
+      otakudesu_url: absoluteUrl($('li span:first a')?.attr('href'))
     });
   }
 
