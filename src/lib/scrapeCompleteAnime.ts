@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import type { completeAnime } from '../types/types.js';
+import { slugFromUrl, absoluteUrl } from './slug.js';
 
 const scrapeCompleteAnime = (html: string): completeAnime[] => {
   const result: completeAnime[] = [];
@@ -12,12 +13,12 @@ const scrapeCompleteAnime = (html: string): completeAnime[] => {
 
     result.push({
       title: $('.detpost .thumb .thumbz .jdlflm').text(),
-      slug: $('.detpost .thumb a').attr('href')?.replace(/^https:\/\/otakudesu\.[a-zA-Z0-9-]+\/anime\//, '').replace('/', ''),
+      slug: slugFromUrl($('.detpost .thumb a').attr('href'), 'anime'),
       poster: $('.detpost .thumb .thumbz img').attr('src'),
       episode_count: $('.detpost .epz').text().trim().replace(' Episode', ''),
       rating: $('.detpost .epztipe').text().trim(),
       last_release_date: $('.detpost .newnime').text(),
-      otakudesu_url: $('.detpost .thumb a').attr('href')
+      otakudesu_url: absoluteUrl($('.detpost .thumb a').attr('href'))
     });
   });
 
