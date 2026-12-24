@@ -2,6 +2,21 @@
 
 An UNOFFICIAL rest API for [otakudesu](https://otakudesu.show). Otakudesu is a web that provides anime with Indonesian subtitle.
 
+
+## Menjalankan sendiri
+
+```bash
+npm install
+cp .env.example .env
+npm run build
+npm start
+```
+
+Domain sumber diatur lewat `BASEURL` (default `https://otakudesu.show`).
+Kalau domain utama menolak request dari IP server, `FALLBACK_BASEURLS`
+berisi mirror cadangan yang dicoba berikutnya, dipisah koma.
+Cek API hidup di `GET /health`.
+
 ## Quick Documentation 
 
 | End Point | Method | Params | Description | Example |
